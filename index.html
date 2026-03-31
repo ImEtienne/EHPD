@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calcul heures auxiliaire de vie</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Calcul des heures mensuelles</h1>
+      <p class="subtitle">
+        Saisir les usagers et leurs passages du mois pour calculer automatiquement le total.
+      </p>
+    </header>
+
+    <section class="setup card">
+      <label for="nombre-usagers">Nombre d’usagers</label>
+      <div class="setup-row">
+        <input type="number" id="nombre-usagers" min="1" placeholder="Ex : 7" />
+        <button id="generer-usagers" type="button">Générer</button>
+        <button id="ajouter-usager-global" type="button" class="secondary">
+          + Ajouter un usager
+        </button>
+      </div>
+      <p class="help-text">
+        Format des passages : 1h, 2h30, 0h45
+      </p>
+    </section>
+
+    <section class="layout">
+      <div class="left-panel">
+        <form id="form-usagers"></form>
+      </div>
+
+      <aside class="right-panel">
+        <section class="card sticky-card">
+          <h2>Résultats</h2>
+
+          <div class="live-badge">Calcul automatique activé</div>
+
+          <div id="resultats-usagers" class="results-list">
+            <p class="empty-state">
+              Les résultats s’afficheront ici.
+            </p>
+          </div>
+
+          <div class="global-total">
+            <span>Total du mois</span>
+            <strong id="total-global">0h00</strong>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
